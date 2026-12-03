@@ -11,6 +11,7 @@ Tasarım referansı: kullanıcının verdiği "ShureArchitects." şablonu — ak
 beyaz kartlar, siyah şerit), noktayla biten kalın başlıklar, görselin üzerine kayan proje kartları.
 """
 import hashlib
+from w4_imza import imza_ic as _w4_ic, imza_tam as _w4_tam  # Web4Medya imzası tek kaynak
 import html
 import os
 import re
@@ -173,9 +174,7 @@ def w4_imza():
     """Web4Medya tasarım imzası.
     ⚠️ Bağlantı SADECE marka adını sarar — 'Web Tasarım:' etiketi <a> DIŞINDA kalır.
     Rozetin tamamı bağlantı olsaydı site geneli anahtar kelimeli tasarımcı linki doğardı."""
-    return """<div class="w4"><div class="w4-bag">
-  <span class="w4-etiket">Web Tasarım:</span><a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener">Web<span class="w4-d">4</span>Medya</a>
-</div></div>"""
+    return '<div class="w4">' + _w4_ic('', False) + '</div>'
 
 
 def alt_bilgi():
